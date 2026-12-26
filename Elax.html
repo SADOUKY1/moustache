@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>moustache</title>
+  <meta
+    name="description"
+    content="Fourteen Pieces. No Noise. Explore moustache Ain Chock on an interactive studio clothing rail with physics-driven motion, 3D spec plate inspection, and instant bag configuration."
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23141413'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23F3F0EA'/%3E%3C/svg%3E"
+  />
+
+  <!-- Google Fonts: Space Grotesk, Instrument Serif, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="Elax.css" />
+</head>
+<body>
+  <!-- =====================================================================
+       FIXED TOP NAVIGATION
+       ===================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="header-left">
+      <a href="#the-rail" class="brand-mark" id="brand-logo" aria-label="moustache Home">
+        <span>moustache</span>
+        <span class="brand-dot" aria-hidden="true"></span>
+      </a>
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a href="#the-rail" class="active">The Rail</a>
+        <a href="#lookbook">Lookbook</a>
+        <a href="#archive">Archive</a>
+        <a href="#atelier">Atelier</a>
+      </nav>
+    </div>
+
+    <div class="header-center" id="header-drop-label">moustache · AIN CHOCK</div>
+
+    <div class="header-right">
+      <div class="currency-switch" role="group" aria-label="Currency selector" id="currency-switch">
+        <button class="currency-btn active" data-currency="MAD" id="cur-mad">MAD</button>
+        <button class="currency-btn" data-currency="USD" id="cur-usd">USD</button>
+        <button class="currency-btn" data-currency="EUR" id="cur-eur">EUR</button>
+      </div>
+      <button class="bag-trigger" id="open-bag-btn" aria-label="Open shopping bag">
+        <span>Bag</span>
+        <span class="bag-count" id="bag-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================================================================
+         HERO — INTERACTIVE "ON THE RAIL" STAGE
+         =================================================================== -->
+    <section class="rail-hero" id="the-rail" aria-label="Interactive clothing rail">
+      <div class="rail-topbar">
+        <div>
+          <p class="rail-eyebrow">Interactive Showroom · Ain Chock — AW26</p>
+          <h1 class="rail-heading">Fourteen Pieces. <em>No Noise.</em></h1>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter collection" id="filter-bar">
+          <button class="filter-btn active" data-filter="all" id="filter-all">All (14)</button>
+          <button class="filter-btn" data-filter="tops" id="filter-tops">Longsleeves (08)</button>
+          <button class="filter-btn" data-filter="hoodies" id="filter-hoodies">Hoodies (03)</button>
+          <button class="filter-btn" data-filter="pants" id="filter-pants">Sweatpants (03)</button>
+        </div>
+      </div>
+
+      <div class="rail-stage" id="rail-stage" tabindex="0" aria-label="Drag or use arrow keys to slide along the clothing rail">
+        <!-- Giant editorial background wordmark moving with parallax -->
+        <div class="rail-backdrop-type" id="rail-backdrop-type" aria-hidden="true" style="display:none">
+          On The Rail &nbsp;&nbsp; Ain Chock &nbsp;&nbsp; No Noise
+        </div>
+
+        <!-- Physical brushed steel bar + wall mounting brackets -->
+        <div class="steel-rail-wrapper" aria-hidden="true">
+          <div class="steel-rail">
+            <div class="rail-bracket left"></div>
+            <div class="rail-bracket right"></div>
+          </div>
+          <div class="rail-wall-shadow"></div>
+        </div>
+
+        <!-- Hanging garment rack track (populated by app.js) -->
+        <div class="rail-track" id="rail-track"></div>
+
+        <!-- Floating prev/next navigation arrows -->
+        <button class="rail-arrow prev" id="rail-prev-btn" aria-label="Slide rail left">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M10 3L5 8l5 5" />
+          </svg>
+        </button>
+        <button class="rail-arrow next" id="rail-next-btn" aria-label="Slide rail right">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M6 3l5 5-5 5" />
+          </svg>
+        </button>
+
+        <div class="rail-floor-horizon" aria-hidden="true"></div>
+      </div>
+
+      <!-- Bottom control bar: hints, scrubber, scroll anchor -->
+      <div class="rail-controls">
+        <div class="rail-hint">
+          <span class="rail-hint-pill">Drag</span>
+          <span>or</span>
+          <span class="rail-hint-pill">← →</span>
+          <span>to slide rail · Click piece to inspect</span>
+        </div>
+
+        <div class="rail-scrubber-wrap">
+          <div class="scrubber-meta">
+            <span id="scrubber-current">01 / 14</span>
+            <span id="scrubber-active-name">Star Eyes Longsleeve</span>
+          </div>
+          <div class="scrubber-track" id="scrubber-track" role="slider" aria-label="Rail position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="scrubber-line">
+              <div class="scrubber-fill" id="scrubber-fill"></div>
+              <div class="scrubber-thumb" id="scrubber-thumb"></div>
+            </div>
+          </div>
+        </div>
+
+        <a href="#lookbook" class="rail-scroll-cta" id="scroll-lookbook-cta">
+          <span>Explore Lookbook</span>
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4">
+            <path d="M6 2v8M2.5 6.5L6 10l3.5-3.5" />
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         EDITORIAL MANIFESTO & LOOKBOOK GRID
+         =================================================================== -->
+    <section class="section" id="lookbook">
+      <div class="manifesto-grid reveal">
+        <div>
+          <p class="section-eyebrow">Studio Manifesto · AW26</p>
+          <h2 class="manifesto-title">Built to hang.<br /><em>Cut to stay.</em></h2>
+        </div>
+        <div>
+          <p class="manifesto-copy">
+            Most stores bury garments inside flat photo grids. We wanted Ain Chock to feel like stepping inside our studio room — heavy wool, dry-waxed canvas, and brushed fleece hanging quietly on steel until you reach out to pull one down.
+          </p>
+          <div class="manifesto-stats">
+            <div>
+              <div class="stat-val">520 GSM</div>
+              <div class="stat-lbl">Peak Fleece Weight</div>
+            </div>
+            <div>
+              <div class="stat-val">Small Batch</div>
+              <div class="stat-lbl">60–300 pcs / Run</div>
+            </div>
+            <div>
+              <div class="stat-val">Zero Restock</div>
+              <div class="stat-lbl">Numbered Ain Chock</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: clamp(48px, 6vw, 84px);">
+        <div class="lookbook-header reveal">
+          <div>
+            <p class="section-eyebrow">Editorial Selection</p>
+            <h2 class="section-title">Studio <em>Lookbook</em></h2>
+          </div>
+          <p class="mono-cell">Click any garment to flip into its size blueprint &amp; macro weave plate.</p>
+        </div>
+
+        <div class="lookbook-grid" id="lookbook-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ARCHIVE INDEX MATRIX
+         =================================================================== -->
+    <section class="section archive-section" id="archive">
+      <div class="lookbook-header reveal">
+        <div>
+          <p class="section-eyebrow">Quick Index</p>
+          <h2 class="section-title">Collection <em>Archive</em></h2>
+        </div>
+        <p class="mono-cell">Compare fabric weight, origin &amp; quick-add Size M directly to bag.</p>
+      </div>
+
+      <div class="reveal" style="overflow-x: auto;">
+        <table class="archive-table" aria-label="Full Ain Chock product index">
+          <thead>
+            <tr>
+              <th>No.</th>
+              <th>Piece</th>
+              <th class="archive-hide-sm">Category</th>
+              <th class="archive-hide-sm">Weight</th>
+              <th class="archive-hide-sm">Origin</th>
+              <th>Price</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="archive-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ATELIER BAND
+         =================================================================== -->
+    <section class="atelier-band" id="atelier">
+      <div class="atelier-inner reveal">
+        <div>
+          <p class="section-eyebrow">The Atelier · Ain Chock, Casablanca</p>
+          <p class="atelier-quote">
+            “Remove the noise, keep the weight, let the cloth speak on the hanger.”
+          </p>
+        </div>
+        <div class="atelier-details">
+          <p>
+            Every silhouette in moustache Ain Chock begins as a physical toile hanging on a single brushed-steel studio bar. Fabrics are milled in Japan, Biella, and Portugal, then cut in numbered small batches with zero seasonal markdowns.
+          </p>
+          <div class="atelier-pillars">
+            <div>
+              <div class="pillar-title">Express Dispatch</div>
+              <div class="pillar-desc">Free delivery across Morocco over 1,800 MAD. Worldwide DHL Express in 3–5 days.</div>
+            </div>
+            <div>
+              <div class="pillar-title">Welcome Code</div>
+              <div class="pillar-desc">Use code <strong>MOUSTACHE10</strong> in the bag drawer for 10% off your first Ain Chock order.</div>
+            </div>
+            <div>
+              <div class="pillar-title">14-Day Exchange</div>
+              <div class="pillar-desc">Unworn pieces with original woven hang-tags can be exchanged for any available size.</div>
+            </div>
+            <div>
+              <div class="pillar-title">Keyboard First</div>
+              <div class="pillar-desc">Use ← / → arrows to glide along the rail, F to flip specs, and Esc to close panels.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© 2026 moustache STUDIO — AIN CHOCK</span>
+      <span>Interactive Demo Storefront · All orders are simulated locally</span>
+      <span><a href="#the-rail">Back to Rail ↑</a></span>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       GARMENT INSPECTION MODAL (3D FRONT ↔ BACK/SPEC BLUEPRINT FLIP)
+       ===================================================================== -->
+  <div class="modal-overlay" id="inspect-modal" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+    <div class="inspect-dialog">
+      <button class="modal-close" id="inspect-close-btn" aria-label="Close inspection modal">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M3 3l10 10M13 3L3 13" />
+        </svg>
+      </button>
+
+      <!-- Left: 3D Flip Inspection Stage -->
+      <div class="inspect-stage">
+        <div class="stage-top-bar">
+          <span class="stage-index" id="stage-index">01 / 14</span>
+          <div class="flip-toggle" role="group" aria-label="View mode">
+            <button class="flip-btn active" id="view-front-btn" data-side="front">Front</button>
+            <button class="flip-btn" id="view-back-btn" data-side="back">Spec Plate</button>
+          </div>
+        </div>
+
+        <div class="flip-scene" id="flip-scene" title="Click to flip between Front and Spec Plate (F)">
+          <div class="flip-card" id="flip-card">
+            <!-- Front Face -->
+            <div class="flip-face flip-front">
+              <div class="inspect-img-wrap" id="inspect-img-wrap">
+                <img id="inspect-img" src="" alt="" />
+              </div>
+            </div>
+
+            <!-- Back Face: Interactive Blueprint Dimensions & Macro Fabric Weave -->
+            <div class="flip-face flip-back">
+              <div class="spec-plate" id="spec-plate">
+                <div class="plate-head">
+                  <span class="plate-title" id="plate-title">Technical Blueprint · Pattern 01</span>
+                  <span class="plate-size-badge" id="plate-size-badge">SIZE M</span>
+                </div>
+
+                <div class="plate-body">
+                  <div class="blueprint-svg-wrap" id="blueprint-svg-wrap" aria-label="Garment flat measurement diagram"></div>
+                  <div class="swatch-panel">
+                    <div class="macro-swatch-box">
+                      <img id="macro-swatch-img" src="" alt="Macro fabric weave detail" />
+                      <span class="macro-label" id="macro-swatch-label">Weave Macro</span>
+                    </div>
+                    <div class="care-label-card" id="care-label-card"></div>
+                  </div>
+                </div>
+
+                <div class="plate-dims-row" id="plate-dims-row"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-bottom-bar">
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="stage-tool-btn" id="zoom-toggle-btn">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3">
+                <circle cx="5" cy="5" r="3.5" />
+                <path d="M8 8l2.5 2.5" />
+              </svg>
+              <span id="zoom-label">Zoom 1.8×</span>
+            </button>
+            <button class="stage-tool-btn" id="flip-action-btn">
+              <span>Flip Plate (F)</span>
+            </button>
+          </div>
+          <div class="stage-nav-pair">
+            <button class="stage-tool-btn" id="modal-prev-btn" aria-label="Previous piece">← Prev</button>
+            <button class="stage-tool-btn" id="modal-next-btn" aria-label="Next piece">Next →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Configuration & Sizing Details -->
+      <div class="inspect-details">
+        <div class="detail-eyebrow">
+          <span id="detail-category">Knit &amp; Fleece</span>
+          <span class="edition-pill" id="detail-edition">Limited · 150 pcs</span>
+        </div>
+
+        <h2 class="detail-title" id="detail-title">Star Eyes Longsleeve</h2>
+
+        <div class="detail-price-row">
+          <span class="detail-price" id="detail-price">1,150 MAD</span>
+          <span class="stock-note" id="detail-stock">Only 14 left</span>
+        </div>
+
+        <p class="detail-desc" id="detail-desc"></p>
+
+        <div class="colorway-row">
+          <span>Colorway: <strong style="color:var(--ink);" id="detail-color-name">Obsidian</strong></span>
+          <span><span class="swatch-dot" id="detail-color-dot"></span><span id="detail-gsm">520 GSM</span></span>
+        </div>
+
+        <div>
+          <div class="size-section-head">
+            <span class="field-label">Select Size</span>
+            <button class="size-guide-link" id="open-size-guide-btn">Size Guide (CM)</button>
+          </div>
+          <div class="size-grid" id="size-grid" role="group" aria-label="Select garment size">
+            <button class="size-btn" data-size="XS">XS</button>
+            <button class="size-btn" data-size="S">S</button>
+            <button class="size-btn active" data-size="M">M</button>
+            <button class="size-btn" data-size="L">L</button>
+            <button class="size-btn" data-size="XL">XL</button>
+          </div>
+        </div>
+
+        <button class="add-to-bag-btn" id="modal-add-bag-btn">
+          <span>Add to Bag</span>
+          <span>—</span>
+          <span id="add-btn-price">1,150 MAD</span>
+        </button>
+
+        <ul class="highlights-list" id="detail-highlights"></ul>
+
+        <div class="spec-list" id="detail-specs"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       SIZE GUIDE MODAL
+       ===================================================================== -->
+  <div class="modal-overlay" id="size-guide-modal" role="dialog" aria-modal="true" aria-labelledby="sg-title">
+    <div class="size-guide-dialog">
+      <button class="modal-close" id="sg-close-btn" aria-label="Close size guide">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M3 3l10 10M13 3L3 13" />
+        </svg>
+      </button>
+      <p class="section-eyebrow" style="margin-bottom:6px;">Flat Garment Measurements</p>
+      <h3 class="detail-title" id="sg-title" style="font-size:26px; margin-top:0;">Size Guide (cm)</h3>
+      <p class="mono-cell" style="margin-top:6px;" id="sg-subtitle">Measured flat across chest, center back length, shoulder seam, and sleeve.</p>
+      <table class="sg-table" id="sg-table">
+        <thead>
+          <tr>
+            <th>Size</th>
+            <th>Chest (A)</th>
+            <th>Length (B)</th>
+            <th>Shoulder (C)</th>
+            <th>Sleeve (D)</th>
+          </tr>
+        </thead>
+        <tbody id="sg-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       SLIDE-OVER BAG & CHECKOUT DRAWER
+       ===================================================================== -->
+  <div class="drawer-overlay" id="bag-overlay"></div>
+  <aside class="bag-drawer" id="bag-drawer" aria-label="Shopping bag drawer">
+    <div class="drawer-head">
+      <h2 class="drawer-title" id="drawer-title">Your Bag (0)</h2>
+      <button class="drawer-close" id="bag-close-btn" aria-label="Close bag">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M2 2l10 10M12 2L2 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="shipping-progress" id="shipping-progress-wrap">
+      <div class="shipping-progress-text" id="shipping-progress-text">
+        Add 1,800 MAD for complimentary express shipping
+      </div>
+      <div class="shipping-bar-bg">
+        <div class="shipping-bar-fill" id="shipping-bar-fill"></div>
+      </div>
+    </div>
+
+    <div class="drawer-body" id="drawer-body"></div>
+
+    <div class="drawer-foot" id="drawer-foot" style="display:none;"></div>
+  </aside>
+
+  <!-- Toast feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="Elaxx.js"></script>
+  <script src="Elax.js"></script>
+</body>
+</html>
